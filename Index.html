@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JUNAR JEWELS | Modern Silver. Made Meaningful.</title>
+  <meta name="description" content="JUNAR JEWELS: 925 sterling silver rings from India, supplied with a 925 purity certificate.">
+  <meta property="og:title" content="JUNAR JEWELS">
+  <meta property="og:description" content="Modern Silver. Made Meaningful.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="announce">
+    <p>925 purity certificate with every piece. Online payments open soon: order by WhatsApp for now.</p>
+  </div>
+
+  <header class="nav">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span>
+    </button>
+    <a class="logo" href="#top" aria-label="JUNAR JEWELS home">JUNAR JEWELS</a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#collections">Collections</a>
+      <a href="#shop">Shop</a>
+      <a href="#story">Our story</a>
+      <a href="#craft">Craft &amp; purity</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="wishBtn" aria-label="Wishlist">Wishlist <b id="wishCount">0</b></button>
+      <button class="icon-btn" id="cartBtn" aria-label="Open bag">Bag <b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1>Modern Silver.<br>Made Meaningful.</h1>
+        <p>Sterling silver rings designed with clean lines and certified 925 purity.</p>
+        <div class="hero-cta">
+          <a class="btn btn-blue" href="#shop">Shop rings</a>
+          <a class="btn btn-ghost" href="#craft">About 925 silver</a>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="images/100370.jpg" alt="Technical drawing of a pear-cut solitaire ring in 925 silver" width="900" height="900" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="section" id="collections">
+      <h2>Collections</h2>
+      <div class="tiles">
+        <button class="tile" data-filter="Pear">
+          <img src="images/100382.jpg" alt="" loading="lazy">
+          <span>Pear cut</span>
+        </button>
+        <button class="tile" data-filter="Emerald">
+          <img src="images/100380.jpg" alt="" loading="lazy">
+          <span>Emerald cut</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section tint" id="shop">
+      <div class="section-head">
+        <h2>The collection</h2>
+        <div class="chips" id="chips" role="group" aria-label="Filter rings">
+          <button class="chip on" data-filter="All">All</button>
+          <button class="chip" data-filter="Pear">Pear</button>
+          <button class="chip" data-filter="Emerald">Emerald</button>
+        </div>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <p class="note">Prices and stock are confirmed on WhatsApp until online payments open.</p>
+    </section>
+
+    <section class="section split" id="story">
+      <div>
+        <h2>Silver, kept simple</h2>
+        <p>JUNAR JEWELS is an Indian silver jewellery brand from a family of jewellery makers. We design everyday rings that feel considered: fine bands, precise settings and stones chosen to catch the light.</p>
+      </div>
+      <div>
+        <p>Every ring is made in 925 sterling silver. Each design lists its weight, stone sizes and ring size, so you know exactly what you are buying.</p>
+      </div>
+    </section>
+
+    <section class="section dark" id="craft">
+      <h2>925 purity, certified</h2>
+      <div class="facts">
+        <div><h3>925 certificate</h3><p>Every piece comes with a 925 purity certificate.</p></div>
+        <div><h3>Full specifications</h3><p>Metal weight, stone size and count, band width and ring size on every product.</p></div>
+        <div><h3>Made by jewellers</h3><p>Designed and made by a family with generations in jewellery.</p></div>
+      </div>
+    </section>
+
+    <!-- Reviews: add this section only when genuine customer reviews are available. -->
+
+    <section class="section news" id="contact">
+      <h2>Stay in touch</h2>
+      <p>New designs and launch news, sent rarely.</p>
+      <form id="newsForm" novalidate>
+        <label for="email" class="sr">Email address</label>
+        <input id="email" type="email" placeholder="Your email address" autocomplete="email" required>
+        <button class="btn btn-blue" type="submit">Subscribe</button>
+      </form>
+      <p class="form-msg" id="newsMsg" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>JUNAR JEWELS</strong>
+      <p>Modern Silver. Made Meaningful.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#shop">Shop</a>
+      <a href="#craft">925 purity</a>
+      <a href="#" data-soon>Shipping &amp; returns</a>
+      <a href="#" data-soon>Privacy policy</a>
+      <a href="#" data-soon>Terms</a>
+    </nav>
+    <p class="small">&copy; <span id="year"></span> JUNAR JEWELS. Online payments are not yet available.</p>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="dTitle">
+    <button class="close" id="dClose" aria-label="Close">&times;</button>
+    <div class="d-body" id="dBody"></div>
+  </dialog>
+
+  <aside class="drawer" id="drawer" aria-label="Your bag" hidden>
+    <div class="drawer-head"><h2>Your bag</h2><button class="close" id="drawerClose" aria-label="Close bag">&times;</button></div>
+    <ul id="cartList"></ul>
+    <p class="empty" id="cartEmpty">Your bag is empty.</p>
+    <div class="drawer-foot">
+      <p>Payments are not open yet. Send your bag to us on WhatsApp and we will confirm price, stock and delivery.</p>
+      <a class="btn btn-blue" id="waBtn" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
