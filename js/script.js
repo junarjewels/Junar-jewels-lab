@@ -1,172 +1,643 @@
-(function () {
+
+/* ============================================
+   JUNAR JEWELS — V2
+   LIQUID GLASS + SHATTER ENGINE
+============================================ */
+
+(() => {
   "use strict";
 
-  /* ---- Settings: edit these ---- */
-  // WhatsApp number with country code, digits only. Example: "919876543210"
-  var WHATSAPP_NUMBER = "91XXXXXXXXXX";
+  /* ==========================================
+     01. ELEMENTS
+  ========================================== */
 
-  var $ = function (s) { return document.querySelector(s); };
-  var esc = function (v) {
-    return String(v).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
+  const canvas = document.getElementById("shatterCanvas");
+  const ctx = canvas?.getContext("2d", {
+    alpha: true,
+    desynchronized: true
+  });
+
+  const nav = document.getElementById("liquidNav");
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  if (!canvas || !ctx || !nav) {
+    console.error("JUNAR: Required elements not found.");
+    return;
+  }
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  /* ==========================================
+     02. PERFORMANCE SETTINGS
+  ========================================== */
+
+  const SETTINGS = {
+    maxDPR: 2,
+    desktopColumns: 12,
+    desktopRows: 8,
+    mobileColumns: 8,
+    mobileRows: 6,
+    duration: 1050,
+    gravity: 0.32
   };
-  var store = {
-    get: function (k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } },
-    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } }
-  };
 
-  var products = (window.PRODUCTS || []).filter(function (p) { return p.published; });
-  var wish = store.get("junar_wish");
-  var cart = store.get("junar_cart");
-  var filter = "All";
-  var lastFocus = null;
+  let width = 0;
+  let height = 0;
+  let animationFrame = null;
+  let isAnimating = false;
+  let lastTime = 0;
+  let fragments = [];
+  let pendingNavigation = null;
 
-  function byId(id) { return products.filter(function (p) { return p.id === id; })[0]; }
-  function priceText(p) { return p.price ? "\u20B9" + Number(p.price).toLocaleString("en-IN") : "Price on WhatsApp"; }
+  /* ==========================================
+     03. CANVAS RESIZE
+  ========================================== */
 
-  /* ---- Shop grid ---- */
-  function renderGrid() {
-    var list = products.filter(function (p) { return filter === "All" || p.cut === filter; });
-    $("#grid").innerHTML = list.length ? list.map(function (p) {
-      var on = wish.indexOf(p.id) > -1;
-      return '<article class="card">' +
-        '<div class="card-img">' +
-          '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + ', ' + esc(p.metal) + '" loading="lazy">' +
-          '<button class="heart" data-wish="' + esc(p.id) + '" aria-pressed="' + on + '" aria-label="Save ' + esc(p.name) + ' to wishlist">' + (on ? "\u2665" : "\u2661") + '</button>' +
-        '</div>' +
-        '<div class="card-body">' +
-          '<h3>' + esc(p.name) + '</h3>' +
-          '<p class="meta">' + esc(p.metal) + ' \u00B7 ' + esc(p.id) + '</p>' +
-          '<p class="price">' + esc(priceText(p)) + '</p>' +
-          '<button class="btn btn-line" data-open="' + esc(p.id) + '">View details</button>' +
-        '</div></article>';
-    }).join("") : "<p>No rings in this collection yet.</p>";
+  function resizeCanvas() {
+    const dpr = Math.min(
+      window.devicePixelRatio || 1,
+      SETTINGS.maxDPR
+    );
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function setFilter(f) {
-    filter = f;
-    document.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("on", c.dataset.filter === f); });
-    renderGrid();
-  }
+  resizeCanvas();
 
-  /* ---- Wishlist ---- */
-  function toggleWish(id) {
-    var i = wish.indexOf(id);
-    if (i > -1) wish.splice(i, 1); else wish.push(id);
-    store.set("junar_wish", wish);
-    $("#wishCount").textContent = wish.length;
-    renderGrid();
-  }
+  window.addEventListener("resize", () => {
+    resizeCanvas();
 
-  /* ---- Cart ---- */
-  function addToCart(id) {
-    var item = cart.filter(function (c) { return c.id === id; })[0];
-    if (item) item.qty += 1; else cart.push({ id: id, qty: 1 });
-    saveCart();
-    openDrawer();
-  }
-  function saveCart() {
-    store.set("junar_cart", cart);
-    $("#cartCount").textContent = cart.reduce(function (n, c) { return n + c.qty; }, 0);
-    renderCart();
-  }
-  function renderCart() {
-    var rows = cart.filter(function (c) { return byId(c.id); });
-    $("#cartList").innerHTML = rows.map(function (c) {
-      var p = byId(c.id);
-      return '<li><img src="' + esc(p.image) + '" alt=""><div><strong>' + esc(p.name) + '</strong><br><span class="meta">Qty ' + c.qty + ' \u00B7 US 8</span></div>' +
-        '<button data-remove="' + esc(c.id) + '" aria-label="Remove ' + esc(p.name) + '">Remove</button></li>';
-    }).join("");
-    $("#cartEmpty").hidden = rows.length > 0;
-    var msg = "Hello JUNAR JEWELS, I would like to order:\n" + rows.map(function (c) {
-      var p = byId(c.id);
-      return "- " + p.name + " (" + p.id + ") x " + c.qty;
-    }).join("\n") + "\nPlease confirm price, stock and delivery.";
-    var wa = $("#waBtn");
-    wa.hidden = rows.length === 0;
-    wa.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
-  }
-
-  /* ---- Drawer and dialog ---- */
-  function openDrawer() {
-    lastFocus = document.activeElement;
-    $("#drawer").hidden = false;
-    $("#scrim").hidden = false;
-    $("#drawerClose").focus();
-  }
-  function closeDrawer() {
-    $("#drawer").hidden = true;
-    $("#scrim").hidden = true;
-    if (lastFocus) lastFocus.focus();
-  }
-  function openDetail(id) {
-    var p = byId(id);
-    if (!p) return;
-    var dlg = $("#detail");
-    $("#dBody").innerHTML =
-      '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + ' design sheet">' +
-      '<div class="d-info"><h2 id="dTitle">' + esc(p.name) + '</h2>' +
-      '<p class="meta">' + esc(p.id) + '</p><p>' + esc(p.blurb) + '</p>' +
-      '<p class="price">' + esc(priceText(p)) + '</p>' +
-      '<dl>' + p.specs.map(function (s) { return "<dt>" + esc(s[0]) + "</dt><dd>" + esc(s[1]) + "</dd>"; }).join("") + '</dl>' +
-      '<p class="cert">Supplied with a 925 purity certificate.</p>' +
-      '<p class="meta">Stock: confirmed on WhatsApp.</p>' +
-      '<button class="btn btn-blue" data-add="' + esc(p.id) + '">Add to bag</button></div>';
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-  }
-
-  /* ---- Events ---- */
-  document.addEventListener("click", function (e) {
-    var t = e.target.closest("button, a");
-    if (!t) return;
-    if (t.dataset.open) openDetail(t.dataset.open);
-    else if (t.dataset.wish) toggleWish(t.dataset.wish);
-    else if (t.dataset.add) { $("#detail").close(); addToCart(t.dataset.add); }
-    else if (t.dataset.remove) { cart = cart.filter(function (c) { return c.id !== t.dataset.remove; }); saveCart(); }
-    else if (t.dataset.filter) {
-      setFilter(t.dataset.filter);
-      if (t.classList.contains("tile")) $("#shop").scrollIntoView({ behavior: "smooth" });
+    if (isAnimating) {
+      stopAnimation();
     }
-    else if (t.hasAttribute("data-soon")) { e.preventDefault(); alert("This page is coming soon."); }
-  });
+  }, { passive: true });
 
-  $("#cartBtn").addEventListener("click", openDrawer);
-  $("#drawerClose").addEventListener("click", closeDrawer);
-  $("#scrim").addEventListener("click", closeDrawer);
-  $("#dClose").addEventListener("click", function () { $("#detail").close(); });
-  $("#wishBtn").addEventListener("click", function () {
-    if (!wish.length) { alert("Tap the heart on a ring to save it here."); return; }
-    $("#shop").scrollIntoView({ behavior: "smooth" });
-  });
-  $("#detail").addEventListener("click", function (e) { if (e.target === this) this.close(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("#drawer").hidden) closeDrawer(); });
 
-  var menuBtn = $("#menuBtn"), links = $("#navLinks");
-  menuBtn.addEventListener("click", function () {
-    var open = links.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open);
-    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  });
-  links.addEventListener("click", function (e) {
-    if (e.target.tagName === "A") { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
-  });
+  /* ==========================================
+     04. LIQUID GLASS NAVIGATION
+  ========================================== */
 
-  /* Newsletter: checks the address only. Connect to Mailchimp, Brevo, etc. before launch. */
-  $("#newsForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var input = $("#email"), msg = $("#newsMsg");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) {
-      msg.textContent = "Enter a valid email address, like name@example.com.";
-      input.focus();
+  let scrollScheduled = false;
+
+  function updateNavigation() {
+    if (window.scrollY > 35) {
+      nav.classList.add("is-scrolled");
+    } else {
+      nav.classList.remove("is-scrolled");
+    }
+
+    scrollScheduled = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!scrollScheduled) {
+      scrollScheduled = true;
+      requestAnimationFrame(updateNavigation);
+    }
+  }, { passive: true });
+
+  updateNavigation();
+
+
+  /* ==========================================
+     05. MOBILE MENU
+  ========================================== */
+
+  function closeMenu() {
+    if (!menuToggle || !navLinks) return;
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    navLinks.classList.remove("open");
+  }
+
+  if (menuToggle && navLinks) {
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen =
+        menuToggle.getAttribute("aria-expanded") === "true";
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(!isOpen)
+      );
+
+      navLinks.classList.toggle("open", !isOpen);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        !nav.contains(event.target) &&
+        navLinks.classList.contains("open")
+      ) {
+        closeMenu();
+      }
+    });
+
+  }
+
+
+  /* ==========================================
+     06. GLASS SHARD GENERATOR
+  ========================================== */
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function createFragments(originX, originY) {
+
+    const mobile = width < 650;
+
+    const columns = mobile
+      ? SETTINGS.mobileColumns
+      : SETTINGS.desktopColumns;
+
+    const rows = mobile
+      ? SETTINGS.mobileRows
+      : SETTINGS.desktopRows;
+
+    const cellWidth = width / columns;
+    const cellHeight = height / rows;
+
+    const pieces = [];
+
+    for (let row = 0; row < rows; row++) {
+
+      for (let col = 0; col < columns; col++) {
+
+        const x = col * cellWidth;
+        const y = row * cellHeight;
+
+        const jitter = Math.min(cellWidth, cellHeight) * 0.16;
+
+        const points = [
+          { x: x + random(-jitter, jitter),
+            y: y + random(-jitter, jitter) },
+
+          { x: x + cellWidth + random(-jitter, jitter),
+            y: y + random(-jitter, jitter) },
+
+          { x: x + cellWidth + random(-jitter, jitter),
+            y: y + cellHeight + random(-jitter, jitter) },
+
+          { x: x + random(-jitter, jitter),
+            y: y + cellHeight + random(-jitter, jitter) }
+        ];
+
+        // Divide each cell into two triangular shards.
+
+        const triangles = [
+          [points[0], points[1], points[2]],
+          [points[0], points[2], points[3]]
+        ];
+
+        triangles.forEach((triangle) => {
+
+          const centerX = (
+            triangle[0].x +
+            triangle[1].x +
+            triangle[2].x
+          ) / 3;
+
+          const centerY = (
+            triangle[0].y +
+            triangle[1].y +
+            triangle[2].y
+          ) / 3;
+
+          const dx = centerX - originX;
+          const dy = centerY - originY;
+
+          const distance = Math.sqrt(dx * dx + dy * dy) || 1;
+
+          const force = random(5, 12);
+
+          pieces.push({
+            points: triangle,
+
+            x: 0,
+            y: 0,
+
+            vx: (dx / distance) * force + random(-2, 2),
+            vy: (dy / distance) * force + random(-5, 1),
+
+            rotation: 0,
+            rotationSpeed: random(-0.09, 0.09),
+
+            opacity: random(0.55, 0.95),
+
+            scale: 1,
+            delay: random(0, 90)
+          });
+
+        });
+
+      }
+
+    }
+
+    return pieces;
+  }
+
+
+  /* ==========================================
+     07. DRAW GLASS SHARDS
+  ========================================== */
+
+  function drawShard(fragment) {
+
+    const points = fragment.points;
+
+    ctx.save();
+
+    ctx.translate(
+      fragment.x,
+      fragment.y
+    );
+
+    ctx.translate(
+      points.reduce((sum, p) => sum + p.x, 0) / 3,
+      points.reduce((sum, p) => sum + p.y, 0) / 3
+    );
+
+    ctx.rotate(fragment.rotation);
+
+    ctx.translate(
+      -points.reduce((sum, p) => sum + p.x, 0) / 3,
+      -points.reduce((sum, p) => sum + p.y, 0) / 3
+    );
+
+    ctx.globalAlpha = fragment.opacity;
+
+    // Glass surface.
+
+    const gradient = ctx.createLinearGradient(
+      points[0].x,
+      points[0].y,
+      points[2].x,
+      points[2].y
+    );
+
+    gradient.addColorStop(
+      0,
+      "rgba(255,255,255,0.25)"
+    );
+
+    gradient.addColorStop(
+      0.45,
+      "rgba(100,133,255,0.12)"
+    );
+
+    gradient.addColorStop(
+      1,
+      "rgba(36,76,255,0.035)"
+    );
+
+    ctx.beginPath();
+
+    ctx.moveTo(points[0].x, points[0].y);
+
+    for (let i = 1; i < points.length; i++) {
+      ctx.lineTo(points[i].x, points[i].y);
+    }
+
+    ctx.closePath();
+
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    // Reflective glass edges.
+
+    ctx.strokeStyle = "rgba(255,255,255,0.65)";
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+
+    // Blue light reflection.
+
+    ctx.beginPath();
+
+    ctx.moveTo(points[0].x, points[0].y);
+    ctx.lineTo(points[1].x, points[1].y);
+
+    ctx.strokeStyle = "rgba(100,133,255,0.8)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+
+  /* ==========================================
+     08. ANIMATION LOOP
+  ========================================== */
+
+  function animateShatter(timestamp) {
+
+    if (!isAnimating) return;
+
+    if (!lastTime) lastTime = timestamp;
+
+    const delta = Math.min(
+      (timestamp - lastTime) / 16.667,
+      2
+    );
+
+    lastTime = timestamp;
+
+    const elapsed = timestamp - animationStart;
+
+    ctx.clearRect(0, 0, width, height);
+
+    let activePieces = 0;
+
+    fragments.forEach((fragment) => {
+
+      if (elapsed < fragment.delay) {
+        activePieces++;
+        return;
+      }
+
+      fragment.x += fragment.vx * delta;
+      fragment.y += fragment.vy * delta;
+
+      fragment.vy += SETTINGS.gravity * delta;
+
+      fragment.rotation +=
+        fragment.rotationSpeed * delta;
+
+      const progress = Math.max(
+        0,
+        (elapsed - fragment.delay) / SETTINGS.duration
+      );
+
+      fragment.opacity *= Math.pow(0.992, delta);
+
+      if (progress < 1 && fragment.opacity > 0.015) {
+        drawShard(fragment);
+        activePieces++;
+      }
+
+    });
+
+    if (activePieces > 0 && elapsed < SETTINGS.duration + 300) {
+
+      animationFrame = requestAnimationFrame(
+        animateShatter
+      );
+
+    } else {
+
+      finishTransition();
+
+    }
+
+  }
+
+  let animationStart = 0;
+
+
+  /* ==========================================
+     09. START SHATTER TRANSITION
+  ========================================== */
+
+  function startShatter(x, y, callback) {
+
+    if (isAnimating) return;
+
+    if (reducedMotion.matches) {
+      callback?.();
       return;
     }
-    msg.textContent = "Thank you. Sign-ups are not connected yet, so nothing has been saved.";
+
+    isAnimating = true;
+
+    animationStart = performance.now();
+    lastTime = 0;
+
+    canvas.style.display = "block";
+
+    fragments = createFragments(x, y);
+
+    // Reveal the destination behind the shards.
+
+    pendingNavigation = callback;
+
+    animationFrame = requestAnimationFrame(
+      animateShatter
+    );
+
+  }
+
+
+  /* ==========================================
+     10. FINISH TRANSITION
+  ========================================== */
+
+  function finishTransition() {
+
+    if (!isAnimating) return;
+
+    isAnimating = false;
+
+    if (animationFrame) {
+      cancelAnimationFrame(animationFrame);
+    }
+
+    ctx.clearRect(0, 0, width, height);
+
+    canvas.style.display = "none";
+
+    fragments = [];
+
+    if (pendingNavigation) {
+      pendingNavigation();
+      pendingNavigation = null;
+    }
+
+  }
+
+
+  /* ==========================================
+     11. STOP ANIMATION
+  ========================================== */
+
+  function stopAnimation() {
+
+    isAnimating = false;
+
+    if (animationFrame) {
+      cancelAnimationFrame(animationFrame);
+    }
+
+    ctx.clearRect(0, 0, width, height);
+
+    canvas.style.display = "none";
+
+    fragments = [];
+
+    if (pendingNavigation) {
+      pendingNavigation();
+      pendingNavigation = null;
+    }
+
+  }
+
+
+  /* ==========================================
+     12. NAVIGATION TRANSITIONS
+  ========================================== */
+
+  function navigateTo(target, x, y) {
+
+    if (!target) return;
+
+    closeMenu();
+
+    if (target.id === "home") {
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion.matches ? "instant" : "smooth"
+      });
+    } else {
+      target.scrollIntoView({
+        behavior: reducedMotion.matches ? "instant" : "smooth",
+        block: "start"
+      });
+    }
+
+    if (!reducedMotion.matches) {
+      startShatter(x, y);
+    }
+
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+
+    link.addEventListener("click", (event) => {
+
+      const href = link.getAttribute("href");
+
+      if (!href || href === "#") return;
+
+      const target = document.querySelector(href);
+
+      if (!target) return;
+
+      event.preventDefault();
+
+      if (isAnimating) return;
+
+      const rect = link.getBoundingClientRect();
+
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+
+      closeMenu();
+
+      if (reducedMotion.matches) {
+
+        navigateTo(target, x, y);
+
+      } else {
+
+        startShatter(x, y, () => {
+          window.scrollTo({
+            top: target.offsetTop,
+            behavior: "instant"
+          });
+        });
+
+      }
+
+      history.pushState(null, "", href);
+
+    });
+
   });
 
-  /* ---- Init ---- */
-  $("#year").textContent = new Date().getFullYear();
-  $("#wishCount").textContent = wish.length;
-  renderGrid();
-  saveCart();
+
+  /* ==========================================
+     13. ACTIVE NAVIGATION
+  ========================================== */
+
+  const sections = document.querySelectorAll(
+    "main section[id]"
+  );
+
+  if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+
+        entries.forEach((entry) => {
+
+          if (!entry.isIntersecting) return;
+
+          const id = entry.target.id;
+
+          document.querySelectorAll(".nav-link").forEach(
+            (link) => {
+
+              const active =
+                link.getAttribute("href") === "#" + id;
+
+              link.classList.toggle("active", active);
+
+            }
+          );
+
+        });
+
+      },
+      {
+        threshold: 0,
+        rootMargin: "-30% 0px -60% 0px"
+      }
+    );
+
+    sections.forEach((section) => {
+      observer.observe(section);
+    });
+
+  }
+
+
+  /* ==========================================
+     14. ACCESSIBILITY
+  ========================================== */
+
+  document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+
+  });
+
+
+  /* ==========================================
+     15. INITIALIZE
+  ========================================== */
+
+  console.log(
+    "%c JUNAR JEWELS ",
+    "background:#080808;color:#6485ff;font-size:18px;padding:10px;"
+  );
+
+  console.log(
+    "Liquid Glass Interface Initialized."
+  );
+
 })();
