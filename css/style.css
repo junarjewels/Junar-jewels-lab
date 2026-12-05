@@ -655,3 +655,46 @@ section {
   }
 
 }
+
+
+/* JUNAR EDITORIAL NIGHT SYSTEM — additive overrides */
+:root{--jj-black:#07090e;--jj-blue:#3155ff;--jj-ice:#dfe5f2}
+html{background:var(--jj-black);scroll-behavior:smooth}
+body{background:var(--jj-black);color:#f4f5f8}
+.announce{background:#111827;color:#dce4ff;border-bottom:1px solid #ffffff18}
+.nav{background:rgba(7,9,14,.78);color:#f4f5f8;border-bottom:1px solid #ffffff18;backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+.nav a,.nav button{color:inherit}
+.hero{background:radial-gradient(ellipse at 78% 42%,rgba(49,85,255,.22),transparent 42%),radial-gradient(ellipse at 15% 90%,rgba(255,255,255,.055),transparent 40%),#07090e;color:#f4f5f8;min-height:82vh}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-weight:400;letter-spacing:-.045em;font-size:clamp(54px,8vw,112px);line-height:.98}
+.hero h1 em,.jj-cylinder-heading h2 em{color:#8fa4ff;font-weight:400}
+.hero-copy>p:not(.jj-kicker){color:#b8bdca;max-width:470px;line-height:1.9}
+.jj-kicker{font-size:10px;letter-spacing:3px;font-weight:700;color:#8fa4ff;margin-bottom:24px}
+.hero-media{background:radial-gradient(circle at 50% 48%,#27334e,#10131c 55%,#07090e);border:1px solid #ffffff22;box-shadow:0 30px 90px #0008;overflow:hidden}
+.hero-media img{mix-blend-mode:screen;opacity:.96}
+.section{background:#0c1019;color:#f4f5f8}
+.section.tint{background:#101522;color:#f4f5f8}
+.section h2,.section h3{color:#f4f5f8}
+.section p{color:#aeb6c8}
+.section.dark{background:#06080d;color:#f4f5f8}
+.section.split{background:#0b0f18;color:#f4f5f8}
+.section.news{background:radial-gradient(ellipse at 80% 30%,#182653,transparent 50%),#090c13}
+.footer{background:#05070b;color:#e8ebf4;border-top:1px solid #ffffff1a}
+.footer a{color:#bfc8e3}
+.btn-blue,.chip.on{background:#3155ff;border-color:#3155ff;color:#fff}
+.tile,.product-card,.detail-card{background:#111827;color:#f4f5f8;border-color:#ffffff1c}
+input{background:#101522;color:#fff;border-color:#ffffff33}
+.jj-cylinder-section{padding:110px 7% 80px;background:radial-gradient(ellipse at 50% 55%,rgba(49,85,255,.15),transparent 48%),#080b12;color:#f4f5f8;overflow:hidden}
+.jj-cylinder-heading{text-align:center;margin:0 auto 35px}
+.jj-cylinder-heading h2{font:400 clamp(40px,6vw,76px)/1.05 'Playfair Display',Georgia,serif;letter-spacing:-.04em;margin:0 0 16px}
+.jj-cylinder-heading>p:last-child{color:#aeb6c8;font-size:13px}
+.jj-cylinder-wrap{position:relative;max-width:1050px;margin:auto;min-height:440px;display:flex;align-items:center;justify-content:center;perspective:1200px}
+.jj-cylinder{position:relative;width:min(330px,60vw);height:410px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.jj-cylinder-card{position:absolute;inset:0;padding:14px;background:linear-gradient(145deg,#1b2232,#0c1019 70%);border:1px solid #ffffff26;box-shadow:0 25px 70px #0009;backface-visibility:hidden;overflow:hidden}
+.jj-cylinder-card img{width:100%;height:300px;object-fit:contain;background:radial-gradient(circle,#27324b,#0b0e15);display:block}
+.jj-cylinder-card span{display:block;margin-top:15px;color:#8fa4ff;font-size:9px;letter-spacing:2px}
+.jj-cylinder-card h3{font:400 22px 'Playfair Display',Georgia,serif;margin:7px 0;color:#fff}
+.jj-cylinder-arrow{position:absolute;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff45;background:#ffffff0d;color:white;font-size:23px;cursor:pointer;backdrop-filter:blur(12px)}
+.jj-prev{left:2%}.jj-next{right:2%}
+.jj-cylinder-meta{max-width:1050px;margin:18px auto 0;display:flex;justify-content:space-between;color:#8792ad;font-size:9px;letter-spacing:2px}
+@media(max-width:650px){.hero{min-height:unset;padding-top:95px;padding-bottom:60px}.hero-media{margin-top:35px}.jj-cylinder-section{padding:80px 5% 55px}.jj-cylinder-wrap{min-height:370px}.jj-cylinder{height:345px;width:min(270px,68vw)}.jj-cylinder-card img{height:245px}.jj-cylinder-arrow{width:38px;height:38px}.jj-prev{left:0}.jj-next{right:0}}
+@media(prefers-reduced-motion:reduce){.jj-cylinder{transition:none}}
