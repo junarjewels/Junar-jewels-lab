@@ -7,19 +7,22 @@ const modal=document.getElementById("productModal");
 const modalContent=document.getElementById("modalContent");
 const menuToggle=document.getElementById("menuToggle");
 const navLinks=document.getElementById("navLinks");
+const header=document.getElementById("header");
 let activeFilter="All";
-const safe=(value)=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lastFocused=null;
+const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderProducts(){
  const shown=products.filter(p=>activeFilter==="All"||p.cut===activeFilter);
- if(!shown.length){grid.innerHTML='<p class="empty-state">No pieces in this selection yet.</p>';return;}
- grid.innerHTML=shown.map(p=>`<article class="product-card" data-product="${safe(p.id)}" tabindex="0" role="button" aria-label="View ${safe(p.name)} details">
+ if(!shown.length){grid.innerHTML='<p class="empty-state">More pieces are being prepared. Check back soon.</p>';return;}
+ grid.innerHTML=shown.map((p,i)=>`<article class="product-card" data-product="${safe(p.id)}" tabindex="0" role="button" aria-label="View ${safe(p.name)} details">
  <div class="product-image"><span class="product-tag">925 STERLING SILVER</span><img src="${safe(p.image)}" alt="${safe(p.name)}" loading="lazy"></div>
- <div class="product-info"><div><h3>${safe(p.name)}</h3><p>${safe(p.metal)} · ${safe(p.cut)} cut</p></div><span class="product-more">VIEW DETAILS ↗</span></div></article>`).join("");
+ <div class="product-info"><div><h3>${safe(p.name)}</h3><p>${safe(p.metal)} · ${safe(p.cut)} cut</p></div><span class="product-more">DISCOVER ↗</span></div></article>`).join("");
 }
 function openProduct(id){
  const p=products.find(x=>x.id===id);if(!p)return;
+ lastFocused=document.activeElement;
  const specs=(p.specs||[]).map(s=>`<li><span>${safe(s[0])}</span><strong>${safe(s[1])}</strong></li>`).join("");
- modalContent.innerHTML=`<div class="modal-product"><img src="${safe(p.image)}" alt="${safe(p.name)}"><div><p class="eyebrow">JUNAR JEWELS · ${safe(p.id)}</p><h2 id="modalTitle">${safe(p.name)}</h2><p>${safe(p.blurb)}</p><ul class="spec-list">${specs}</ul><button class="copy-enquiry" id="copyEnquiry">COPY PRODUCT ENQUIRY ↗</button><p class="modal-footnote" id="copyStatus">Copy the enquiry and send it to JUNAR through your preferred contact channel.</p></div></div>`;
+ modalContent.innerHTML=`<div class="modal-product"><img src="${safe(p.image)}" alt="${safe(p.name)}"><div><p class="eyebrow">JUNAR JEWELS · ${safe(p.id)}</p><h2 id="modalTitle">${safe(p.name)}</h2><p>${safe(p.blurb)}</p><ul class="spec-list">${specs}</ul><button class="copy-enquiry" id="copyEnquiry">COPY PRODUCT ENQUIRY ↗</button><p class="modal-footnote" id="copyStatus">Ask us to confirm current price, availability, sizing and delivery.</p></div></div>`;
  modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
  document.getElementById("copyEnquiry").addEventListener("click",async()=>{
   const message=`Hello JUNAR JEWELS, I am interested in the ${p.name} (${p.id}). Please share current price, availability, sizing and delivery details.`;
@@ -27,19 +30,20 @@ function openProduct(id){
   try{await navigator.clipboard.writeText(message);status.textContent="Enquiry copied. Paste it into your message to JUNAR.";}
   catch{status.textContent=message;}
  });
+ document.querySelector(".modal-close").focus();
 }
-function closeModal(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+function closeModal(){if(!modal.classList.contains("open"))return;modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";if(lastFocused)lastFocused.focus();}
+function closeMenu(){menuToggle.setAttribute("aria-expanded","false");navLinks.classList.remove("open");}
 filters.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;filters.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts();});
 grid.addEventListener("click",e=>{const card=e.target.closest("[data-product]");if(card)openProduct(card.dataset.product);});
 grid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-product]")){e.preventDefault();openProduct(e.target.dataset.product);}});
 modal.addEventListener("click",e=>{if(e.target.hasAttribute("data-close"))closeModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeMenu();}});
-function closeMenu(){menuToggle.setAttribute("aria-expanded","false");navLinks.classList.remove("open");}
 menuToggle.addEventListener("click",()=>{const open=menuToggle.getAttribute("aria-expanded")==="true";menuToggle.setAttribute("aria-expanded",String(!open));navLinks.classList.toggle("open",!open);});
 navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
-document.addEventListener("click",e=>{if(!e.target.closest("#liquidNav")&&navLinks.classList.contains("open"))closeMenu();});
-const nav=document.getElementById("liquidNav");let scheduled=false;
-window.addEventListener("scroll",()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{nav.classList.toggle("is-scrolled",window.scrollY>35);scheduled=false;});}},{passive:true});
+document.addEventListener("click",e=>{if(!e.target.closest("#header")&&navLinks.classList.contains("open"))closeMenu();});
+let scheduled=false;
+window.addEventListener("scroll",()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{header.classList.toggle("is-scrolled",window.scrollY>20);scheduled=false;});}},{passive:true});
 const sections=[...document.querySelectorAll("main section[id]")];
 if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id));}}),{rootMargin:"-35% 0px -55% 0px"});sections.forEach(s=>observer.observe(s));}
 document.getElementById("year").textContent=new Date().getFullYear();
