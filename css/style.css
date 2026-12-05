@@ -160,3 +160,63 @@ body{background:#080a0f;color:#f3f5f8}
   .cylinder-track .archive-card .archive-photo img { padding: 8px; }
   .cylinder-track .archive-card .archive-photo.archive-photo-light img { padding: 14px; }
 }
+
+
+/* JUNAR ARCHIVE PHOTO FIT — final responsive correction */
+.hero-image-wrap-new {
+  height: clamp(360px, 36vw, 520px);
+  background: radial-gradient(ellipse at 50% 48%, #29344b 0%, #111722 58%, #090c12 100%);
+}
+.hero-image-wrap-new img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: clamp(18px, 3vw, 38px);
+}
+.cylinder-stage { min-height: 620px; overflow: hidden; }
+.archive-grid.cylinder-track { height: 540px; }
+.cylinder-track .archive-card {
+  width: min(30vw, 340px);
+  height: 470px;
+}
+.cylinder-track .archive-card .archive-photo {
+  width: 100%;
+  height: 365px;
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+}
+.cylinder-track .archive-card .archive-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 18px;
+}
+.cylinder-track .archive-card .archive-photo.archive-photo-light {
+  background: #f0eee9;
+}
+.cylinder-track .archive-card .archive-photo.archive-photo-light img {
+  object-fit: contain;
+  padding: 22px;
+  mix-blend-mode: multiply;
+}
+.cylinder-track .archive-meta { padding: 14px 2px 0; }
+@media (max-width: 900px) {
+  .hero-image-wrap-new { height: 420px; }
+  .cylinder-stage { min-height: 560px; }
+  .archive-grid.cylinder-track { height: 480px; }
+  .cylinder-track .archive-card { width: 44vw; height: 430px; }
+  .cylinder-track .archive-card .archive-photo { height: 335px; }
+}
+@media (max-width: 650px) {
+  .hero-image-wrap-new { height: min(112vw, 430px); }
+  .hero-image-wrap-new img { padding: 14px; }
+  .cylinder-stage { min-height: 490px; }
+  .archive-grid.cylinder-track { height: 420px; }
+  .cylinder-track .archive-card { width: min(76vw, 310px); height: 390px; }
+  .cylinder-track .archive-card .archive-photo { height: 305px; }
+  .cylinder-track .archive-card .archive-photo img { padding: 10px; }
+  .cylinder-track .archive-card .archive-photo.archive-photo-light img { padding: 14px; }
+}
