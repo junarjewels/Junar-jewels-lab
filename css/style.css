@@ -698,3 +698,95 @@ input{background:#101522;color:#fff;border-color:#ffffff33}
 .jj-cylinder-meta{max-width:1050px;margin:18px auto 0;display:flex;justify-content:space-between;color:#8792ad;font-size:9px;letter-spacing:2px}
 @media(max-width:650px){.hero{min-height:unset;padding-top:95px;padding-bottom:60px}.hero-media{margin-top:35px}.jj-cylinder-section{padding:80px 5% 55px}.jj-cylinder-wrap{min-height:370px}.jj-cylinder{height:345px;width:min(270px,68vw)}.jj-cylinder-card img{height:245px}.jj-cylinder-arrow{width:38px;height:38px}.jj-prev{left:0}.jj-next{right:0}}
 @media(prefers-reduced-motion:reduce){.jj-cylinder{transition:none}}
+
+
+/* JUNAR RESPONSIVE FINISH — phone, tablet and desktop */
+*{box-sizing:border-box}
+img{max-width:100%}
+body{overflow-x:hidden}
+.nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,28px);padding:14px clamp(16px,4vw,56px);min-height:76px}
+.nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,30px);flex:1}
+.nav-links a{white-space:nowrap;text-decoration:none;font-size:12px;letter-spacing:.04em}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);align-items:center;gap:clamp(28px,6vw,90px);padding:clamp(80px,10vw,150px) clamp(22px,8vw,120px);min-height:78vh}
+.hero-copy{max-width:650px}
+.hero-media{width:100%;max-width:620px;justify-self:end;aspect-ratio:1/1}
+.hero-media img{width:100%;height:100%;object-fit:contain}
+.section{padding:clamp(70px,9vw,120px) clamp(22px,8vw,120px)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
+.jj-cylinder-section{padding-inline:clamp(18px,6vw,90px)}
+.jj-cylinder-wrap{width:100%;overflow:visible}
+.jj-cylinder{will-change:transform}
+.jj-cylinder-card{border-radius:3px}
+.jj-cylinder-card img{object-fit:contain}
+.jj-cylinder-arrow{min-width:46px;min-height:46px;touch-action:manipulation}
+.jj-cylinder-meta{padding-inline:8px}
+.footer{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;flex-wrap:wrap;padding:40px clamp(22px,8vw,120px)}
+.footer nav{display:flex;gap:18px;flex-wrap:wrap}
+@media(min-width:651px) and (max-width:1050px){
+ .nav{padding:12px 22px;gap:14px}
+ .nav-links{gap:13px}
+ .nav-links a{font-size:11px}
+ .nav-actions{gap:6px}
+ .hero{padding:90px 5%;gap:28px;min-height:68vh}
+ .hero h1{font-size:clamp(52px,7vw,82px)}
+ .jj-cylinder-wrap{min-height:410px}
+ .jj-cylinder{width:290px;height:380px}
+ .jj-cylinder-card img{height:270px}
+ .jj-prev{left:1%}.jj-next{right:1%}
+}
+@media(max-width:650px){
+ .announce{padding:8px 14px;text-align:center}
+ .announce p{font-size:10px;line-height:1.5}
+ .nav{position:sticky;top:0;min-height:64px;padding:9px 14px;gap:10px}
+ .logo{font-size:12px;letter-spacing:2px}
+ .menu-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px}
+ .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:12px;right:12px;width:auto;padding:12px;flex-direction:column;align-items:stretch;gap:0;background:rgba(9,12,20,.97);border:1px solid #ffffff24;border-radius:16px;box-shadow:0 20px 60px #000b;backdrop-filter:blur(22px);z-index:120}
+ .nav-links.open{display:flex}
+ .nav-links a{padding:14px 12px;font-size:13px;border-bottom:1px solid #ffffff12}
+ .nav-links a:last-child{border-bottom:0}
+ .nav-actions{gap:5px}
+ .nav-actions .icon-btn{font-size:10px;padding:8px 7px;min-height:38px}
+ .hero{display:flex;flex-direction:column;align-items:stretch;gap:26px;min-height:unset;padding:68px 22px 58px}
+ .hero-copy{max-width:none}
+ .hero h1{font-size:clamp(48px,13vw,68px);line-height:.98;letter-spacing:-.045em}
+ .jj-kicker{font-size:9px;letter-spacing:2px;margin-bottom:17px}
+ .jj-hero-copy{font-size:14px;line-height:1.75;max-width:36ch}
+ .hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+ .hero-cta .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;font-size:12px}
+ .hero-media{width:100%;max-width:none;aspect-ratio:1/1;margin:0}
+ .section{padding:68px 20px}
+ .section h2{font-size:clamp(32px,9vw,46px)}
+ .tiles{grid-template-columns:1fr;gap:18px}
+ .tile{width:100%}
+ .jj-cylinder-section{padding:68px 14px 52px}
+ .jj-cylinder-heading{padding:0 8px;margin-bottom:24px}
+ .jj-cylinder-heading h2{font-size:clamp(38px,10vw,52px)}
+ .jj-cylinder-heading>p:last-child{font-size:12px;line-height:1.6}
+ .jj-cylinder-wrap{min-height:390px;display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:6px;perspective:none;overflow:hidden}
+ .jj-cylinder{grid-column:2;grid-row:1;width:100%;max-width:310px;height:360px;margin:auto;transform:none!important;transform-style:flat;transition:none;position:relative}
+ .jj-cylinder-card{inset:0;width:100%;height:100%;padding:12px;border-radius:3px;transform:none!important;opacity:0;pointer-events:none;transition:opacity .28s ease;backface-visibility:visible}
+ .jj-cylinder-card[aria-hidden="false"]{opacity:1;pointer-events:auto;z-index:2}
+ .jj-cylinder-card img{height:260px;width:100%;object-fit:contain}
+ .jj-cylinder-card span{font-size:8px;letter-spacing:1.6px;margin-top:12px}
+ .jj-cylinder-card h3{font-size:20px}
+ .jj-cylinder-arrow{position:static;grid-row:1;width:38px;height:38px;min-width:38px;min-height:38px;font-size:19px;align-self:center}
+ .jj-prev{grid-column:1}.jj-next{grid-column:3}
+ .jj-cylinder-meta{margin-top:14px;font-size:8px;letter-spacing:1.3px}
+ .section-head{gap:18px;align-items:flex-start;flex-direction:column}
+ .chips{display:flex;gap:8px;flex-wrap:wrap}
+ .chip{min-height:40px;padding:9px 14px}
+ .grid{grid-template-columns:1fr}
+ .section.split{grid-template-columns:1fr;gap:20px}
+ .facts{grid-template-columns:1fr;gap:20px}
+ .section.news form{display:flex;flex-direction:column;gap:10px}
+ .section.news input,.section.news button{width:100%;min-height:48px}
+ .footer{padding:32px 20px;flex-direction:column;gap:22px}
+ .footer nav{gap:12px 18px}
+ dialog#detail{width:calc(100% - 24px);max-width:560px;max-height:88dvh;overflow:auto}
+ .drawer{width:min(92vw,420px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .jj-cylinder-card{transition:none}
+}
