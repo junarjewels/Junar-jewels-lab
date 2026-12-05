@@ -643,7 +643,7 @@
 })();
 
 
-/* JUNAR cylinder archive — progressive enhancement */
+/* JUNAR cylinder archive — responsive 3D desktop / swipe gallery mobile */
 (() => {
   const cylinder = document.getElementById("junarCylinder");
   if (!cylinder) return;
@@ -656,14 +656,18 @@
   const angle = 360 / cards.length;
   const radius = Math.max(220, Math.round(190 / Math.tan(Math.PI / cards.length)));
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobile = window.matchMedia("(max-width: 650px)");
   function render() {
+    const isMobile = mobile.matches;
     cards.forEach((card, index) => {
-      card.style.transform = "rotateY(" + (angle * index) + "deg) translateZ(" + radius + "px)";
-      card.style.opacity = index === active ? "1" : ".58";
-      card.style.filter = index === active ? "none" : "brightness(.68)";
-      card.setAttribute("aria-hidden", index === active ? "false" : "true");
+      const selected = index === active;
+      card.style.transform = isMobile ? "none" : "rotateY(" + (angle * index) + "deg) translateZ(" + radius + "px)";
+      card.style.opacity = isMobile ? (selected ? "1" : "0") : (selected ? "1" : ".58");
+      card.style.filter = isMobile || selected ? "none" : "brightness(.68)";
+      card.style.pointerEvents = selected ? "auto" : "none";
+      card.setAttribute("aria-hidden", selected ? "false" : "true");
     });
-    cylinder.style.transform = "rotateY(" + (-angle * active) + "deg)";
+    cylinder.style.transform = isMobile ? "none" : "rotateY(" + (-angle * active) + "deg)";
     if (count) count.textContent = String(active + 1).padStart(2,"0") + " / " + String(cards.length).padStart(2,"0");
   }
   function move(step) { active = (active + step + cards.length) % cards.length; render(); }
@@ -676,6 +680,7 @@
     if (Math.abs(dx) > 35) move(dx < 0 ? 1 : -1);
   }, {passive:true});
   if (reduced.matches) cylinder.style.transition = "none";
+  mobile.addEventListener?.("change", render);
   render();
   window.addEventListener("resize", render, {passive:true});
 })();
