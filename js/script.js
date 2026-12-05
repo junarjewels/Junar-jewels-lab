@@ -49,3 +49,35 @@ if("IntersectionObserver"in window){const observer=new IntersectionObserver(entr
 document.getElementById("year").textContent=new Date().getFullYear();
 renderProducts();
 })();
+
+/* JUNAR archive: five-object 3D cylinder */
+(function(){
+ const track=document.getElementById("cylinderTrack");
+ if(!track)return;
+ const cards=Array.from(track.querySelectorAll(".archive-card"));
+ const count=document.getElementById("cylinderCount");
+ const prev=document.getElementById("cylinderPrev");
+ const next=document.getElementById("cylinderNext");
+ let active=0;
+ function layout(){
+  const angle=360/cards.length;
+  const width=cards[0].getBoundingClientRect().width;
+  const radius=Math.max(250,Math.min(520,width*1.12));
+  cards.forEach((card,i)=>{
+   card.style.transform="translate(-50%,-50%) rotateY("+(i*angle)+"deg) translateZ("+radius+"px)";
+   card.style.opacity=i===active?"1":".68";
+   card.style.filter=i===active?"none":"brightness(.72)";
+   card.style.zIndex=i===active?"2":"1";
+  });
+  track.style.transform="rotateY("+(-active*angle)+"deg)";
+  if(count)count.textContent=String(active+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
+ }
+ function move(step){active=(active+step+cards.length)%cards.length;layout();}
+ if(prev)prev.addEventListener("click",()=>move(-1));
+ if(next)next.addEventListener("click",()=>move(1));
+ let startX=0;
+ track.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;},{passive:true});
+ track.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)move(dx<0?1:-1);},{passive:true});
+ window.addEventListener("resize",layout,{passive:true});
+ layout();
+})();
