@@ -641,3 +641,41 @@
   );
 
 })();
+
+
+/* JUNAR cylinder archive — progressive enhancement */
+(() => {
+  const cylinder = document.getElementById("junarCylinder");
+  if (!cylinder) return;
+  const cards = Array.from(cylinder.querySelectorAll(".jj-cylinder-card"));
+  const count = document.getElementById("junarCylinderCount");
+  const prev = document.querySelector(".jj-cylinder-arrow.jj-prev");
+  const next = document.querySelector(".jj-cylinder-arrow.jj-next");
+  if (!cards.length) return;
+  let active = 0;
+  const angle = 360 / cards.length;
+  const radius = Math.max(220, Math.round(190 / Math.tan(Math.PI / cards.length)));
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function render() {
+    cards.forEach((card, index) => {
+      card.style.transform = "rotateY(" + (angle * index) + "deg) translateZ(" + radius + "px)";
+      card.style.opacity = index === active ? "1" : ".58";
+      card.style.filter = index === active ? "none" : "brightness(.68)";
+      card.setAttribute("aria-hidden", index === active ? "false" : "true");
+    });
+    cylinder.style.transform = "rotateY(" + (-angle * active) + "deg)";
+    if (count) count.textContent = String(active + 1).padStart(2,"0") + " / " + String(cards.length).padStart(2,"0");
+  }
+  function move(step) { active = (active + step + cards.length) % cards.length; render(); }
+  prev?.addEventListener("click", () => move(-1));
+  next?.addEventListener("click", () => move(1));
+  let startX = 0;
+  cylinder.addEventListener("touchstart", e => { startX = e.changedTouches[0].clientX; }, {passive:true});
+  cylinder.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 35) move(dx < 0 ? 1 : -1);
+  }, {passive:true});
+  if (reduced.matches) cylinder.style.transition = "none";
+  render();
+  window.addEventListener("resize", render, {passive:true});
+})();
