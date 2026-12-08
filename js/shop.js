@@ -13,9 +13,7 @@
     const shown = products.filter(p => filter === "All" || p.collection === filter);
     grid.innerHTML = shown.map(p => `
       <article class="product-card">
-        <button class="product-image-button" type="button" data-detail="${safe(p.id)}" aria-label="View ${safe(p.name)}">
-          <img class="product-image" src="${safe(p.image)}" alt="${safe(p.name)}" loading="lazy" decoding="async">
-        </button>
+        <div class="product-image-placeholder" aria-hidden="true"></div>
         <div class="product-info">
           <p class="product-collection">${safe(p.collection)} · RING</p>
           <h3>${safe(p.name)}</h3>
@@ -52,7 +50,7 @@
     const dialog=document.getElementById("detail");
     const body=document.getElementById("dBody");
     if (!dialog || !body) return;
-    body.innerHTML = `<img class="detail-image" src="${safe(p.image)}" alt="${safe(p.name)}"><p class="product-collection">${safe(p.collection)} · RING</p><h2 id="dTitle">${safe(p.name)}</h2><p>${safe(p.blurb)}</p><p class="product-price">${money(p.price)}</p><p class="note">Demonstration price only. Checkout and payment are not connected.</p><button class="btn btn-blue" type="button" data-modal-add="${safe(p.id)}">Add to bag</button>`;
+    body.innerHTML = `<p class="product-collection">${safe(p.collection)} · RING</p><h2 id="dTitle">${safe(p.name)}</h2><p>${safe(p.blurb)}</p><p class="product-price">${money(p.price)}</p><p class="note">Demonstration price only. Checkout and payment are not connected.</p><button class="btn btn-blue" type="button" data-modal-add="${safe(p.id)}">Add to bag</button>`;
     body.querySelector("[data-modal-add]").addEventListener("click",()=>{add(id);dialog.close();});
     dialog.showModal();
   }
