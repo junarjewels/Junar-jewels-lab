@@ -826,3 +826,30 @@ body{overflow-x:hidden}
 .jj-object-mark { display:grid; place-items:center; min-height:180px; color:#8ea5ff; font:italic 96px var(--font-editorial); background:radial-gradient(circle,rgba(73,101,255,.22),transparent 62%); }
 .tile { min-height:180px; display:flex; align-items:center; justify-content:center; flex-direction:column; background:linear-gradient(145deg,#171d31,#090a10); }
 .tile-mark { color:#91a7ff; font:italic 52px var(--font-editorial); }
+
+
+/* JUNAR LAB — sample product catalogue */
+#shop .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.product-card{min-width:0;background:linear-gradient(145deg,#151a29,#090a10);border:1px solid rgba(255,255,255,.12);overflow:hidden}
+.product-image-button{display:block;width:100%;padding:0;border:0;background:#f4f4f2;cursor:pointer}
+.product-image{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;transition:transform .45s ease}
+.product-image-button:hover .product-image{transform:scale(1.035)}
+.product-info{padding:18px}
+.product-collection{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#9eafff;margin:0 0 9px}
+.product-info h3{font-family:var(--font-editorial);font-size:clamp(20px,2vw,27px);font-weight:500;margin:0 0 9px}
+.product-price{font-size:17px;font-weight:600;letter-spacing:.02em;margin:0 0 16px}
+.product-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.product-actions .btn{min-height:42px;padding:10px 15px}
+.product-view{border:1px solid rgba(255,255,255,.28);background:transparent;color:inherit;min-height:42px;padding:9px 14px;cursor:pointer}
+.detail-image{display:block;width:100%;max-height:44vh;object-fit:contain;background:#f4f4f2;margin:0 0 20px}
+#detail .d-body{padding:24px}
+#detail .product-price{font-size:22px}
+#drawer[hidden],#scrim[hidden]{display:none}
+#drawer{z-index:1002}
+#scrim{z-index:1001}
+#cartList{padding-left:20px}
+#cartList li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.chips .chip{cursor:pointer}
+@media(max-width:900px){#shop .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#shop .grid{grid-template-columns:1fr;gap:16px}.product-info{padding:16px}.product-image{aspect-ratio:1/1}.product-actions{gap:8px}}
+@media(prefers-reduced-motion:reduce){.product-image{transition:none}}
