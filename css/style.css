@@ -790,3 +790,20 @@ body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){
  .jj-cylinder-card{transition:none}
 }
+
+
+/* JUNAR hero: text-only composition, no reserved image column */
+.hero{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  gap:0;
+}
+.hero-copy{
+  width:100%;
+  max-width:900px;
+}
+.hero-media{
+  display:none !important;
+}
