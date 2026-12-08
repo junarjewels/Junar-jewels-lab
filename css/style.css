@@ -307,3 +307,18 @@ body{background:#080a0f;color:#f3f5f8}
 @media(max-width:1000px){.collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.collection-layout{grid-template-columns:1fr;gap:16px}.filter-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.filter-panel-head{grid-column:1/-1;margin-bottom:0}.filter-panel label{font-size:7px}.filter-panel select{padding:9px 5px;font-size:10px}.filter-note{grid-column:1/-1;margin:0}.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-info{display:block}.product-more{display:inline-block;margin-top:10px}.product-info h3{font-size:17px}}
 @media(max-width:650px){.jj-cylinder-wrap{grid-template-columns:36px minmax(0,1fr) 36px;gap:4px}.jj-cylinder{height:400px}.jj-cylinder-card{width:min(78%,280px);height:350px;padding:13px}.jj-cylinder-card img{height:66%;padding:22px;transform:scale(.84)}.jj-cylinder-card h3{font-size:21px}.hero-artwork.hero-featured-ring{min-height:340px;max-width:100%}.collection-toolbar{align-items:flex-start;flex-direction:column}.sort-control{align-self:flex-end}}
+
+/* Mobile cylinder: centred four-face 3D carousel */
+.jj-cylinder-wrap{perspective:1000px;perspective-origin:50% 50%;overflow:visible}
+.jj-cylinder{transform-origin:50% 50%;transform-style:preserve-3d;overflow:visible}
+.jj-cylinder-card{left:50%;top:50%;transform-origin:50% 50%;margin:0}
+@media(max-width:650px){
+ .jj-cylinder-wrap{width:100%;max-width:440px;margin-inline:auto;grid-template-columns:30px minmax(0,1fr) 30px;gap:3px;padding:0 4px;perspective:900px}
+ .jj-cylinder{height:350px;min-width:0;overflow:visible}
+ .jj-cylinder-card{width:min(76%,238px);height:310px;padding:12px;gap:7px}
+ .jj-cylinder-card img{height:68%;padding:18px}
+ .jj-cylinder-card h3{font-size:19px}
+ .jj-cylinder-card span{font-size:8px}
+ .jj-cylinder-arrow{width:30px;height:30px;font-size:17px;z-index:5}
+ .jj-cylinder-meta{max-width:340px;margin:12px auto 0;padding:0 18px}
+}
