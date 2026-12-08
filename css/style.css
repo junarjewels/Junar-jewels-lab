@@ -397,3 +397,10 @@ html{scroll-behavior:smooth}
   .hero-artwork.hero-featured-ring{padding:8px}
   .hero-featured-product{transform:scale(1.04)}
 }
+
+
+/* JUNAR live Pages branch: remove hero product photograph and its column */
+.hero.hero-new{grid-template-columns:minmax(0,1fr);gap:0;}
+.hero.hero-new .hero-copy{width:100%;max-width:760px;}
+.hero.hero-new .hero-visual{display:none!important;}
+@media(max-width:650px){.hero.hero-new{grid-template-columns:minmax(0,1fr);gap:0;}}
