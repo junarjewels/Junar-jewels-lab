@@ -59,7 +59,7 @@ window.PRODUCTS = [
   },
 
   /* Gold designs: hidden. Not 925 silver, so they do not belong in a 925 silver shop. */
-  { id: "BOZ-LR114", name: "Emerald Cut Ring and Band Set", cut: "Emerald", metal: "18KT white gold", image: "images/100390.jpg", price: null, published: false, blurb: "", specs: [["Metal", "18KT white gold"], ["Ring weight", "1.24 g"], ["Band weight", "0.99 g"], ["Ring size", "US 6"]] },
-  { id: "LR-7936", name: "Crossover Ring", cut: "Round", metal: "10KT white gold", image: "images/100388.jpg", price: null, published: false, blurb: "", specs: [["Metal", "10KT white gold"], ["Weight", "2.64 g"], ["Ring size", "IND 10"]] },
-  { id: "LR-87", name: "Two-Tone Band", cut: "Round", metal: "14KT gold", image: "images/100384.jpg", price: null, published: false, blurb: "", specs: [["Metal", "14KT gold"], ["Weight", "2.49 g"], ["Ring size", "12"]] }
+  { id: "BOZ-LR114", name: "Emerald Cut Ring and Band Set", cut: "Emerald", metal: "18KT white gold", price: null, published: false, blurb: "", specs: [["Metal", "18KT white gold"], ["Ring weight", "1.24 g"], ["Band weight", "0.99 g"], ["Ring size", "US 6"]] },
+  { id: "LR-7936", name: "Crossover Ring", cut: "Round", metal: "10KT white gold", price: null, published: false, blurb: "", specs: [["Metal", "10KT white gold"], ["Weight", "2.64 g"], ["Ring size", "IND 10"]] },
+  { id: "LR-87", name: "Two-Tone Band", cut: "Round", metal: "14KT gold", price: null, published: false, blurb: "", specs: [["Metal", "14KT gold"], ["Weight", "2.49 g"], ["Ring size", "12"]] }
 ];
