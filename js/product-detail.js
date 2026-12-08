@@ -1,0 +1,14 @@
+(() => {
+const products={
+ "infinity-detail":{name:"Infinity Detail",code:"J / 001",price:"₹2,499",image:"IMG_0377.jpeg",alt:"Infinity Detail silver ring",description:"An infinity-inspired open ring with a flowing silhouette and a line of sparkling stones. A sculptural piece designed to catch the light.",material:"Silver design · confirm exact fineness before purchase",style:"Statement ring"},
+ "halo-solitaire":{name:"Halo Solitaire",code:"J / 002",price:"₹1,999",image:"IMG_0378.jpeg",alt:"Halo Solitaire silver ring",description:"A refined solitaire-inspired ring with a bright centre stone and delicate detailing along the band.",material:"Silver design · confirm exact fineness before purchase",style:"Solitaire ring"},
+ "mens-ring-01":{name:"Men's Ring 01",code:"J / 003",price:"₹3,500",image:"IMG_0382.jpeg",alt:"Men's Ring 01 geometric ring",description:"A bold geometric ring with a clean architectural profile and a strong, polished presence.",material:"Silver design · confirm exact fineness before purchase",style:"Geometric ring"},
+ "mens-ring-02":{name:"Men's Ring 02",code:"J / 004",price:"₹1,199",image:"IMG_0370.jpeg",alt:"Men's Ring 02 minimal ring",description:"A minimal open-band design with a smooth, understated silhouette for everyday styling.",material:"Silver design · confirm exact fineness before purchase",style:"Minimal ring"}
+};
+const id=new URLSearchParams(location.search).get("id");
+const p=products[id];
+const root=document.getElementById("productDetail");
+if(!p){root.innerHTML="<p>Product not found. <a href='index.html#collection'>Return to collection</a>.</p>";return;}
+document.title="JUNAR JEWELS — "+p.name;
+root.innerHTML='<div class="detail-gallery"><div class="detail-main-image"><img src="'+p.image+'" alt="'+p.alt+'"></div><p class="detail-gallery-note">PRODUCT STUDY · JUNAR JEWELS</p></div><section class="detail-copy"><p class="eyebrow">'+p.code+' / JUNAR OBJECT STUDIES</p><h1>'+p.name+'</h1><p class="detail-style">'+p.style+'</p><p class="detail-price">'+p.price+'</p><p class="detail-description">'+p.description+'</p><div class="detail-spec"><span>Material</span><strong>'+p.material+'</strong></div><div class="detail-spec"><span>Availability</span><strong>Confirm before ordering</strong></div><a class="button button-dark detail-enquiry" href="mailto:hello@junarjewels.com?subject='+encodeURIComponent("Enquiry: "+p.name)+'&body='+encodeURIComponent("Hello JUNAR, I am interested in "+p.name+" ("+p.price+"). Please confirm current availability and product specifications.")+'">ENQUIRE ABOUT THIS PIECE ↗</a><p class="detail-note">Showcase price only. No payment or checkout is collected on this website.</p></section>';
+})();
