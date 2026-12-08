@@ -66,9 +66,9 @@ renderProducts();
  function layout(){
   const isMobile=mobile.matches;
   const width=cards[0].getBoundingClientRect().width;
-  const radius=Math.max(245,Math.round(width/(2*Math.tan(Math.PI/cards.length))));
+  const radius=Math.round(width/(2*Math.tan(Math.PI/cards.length)));
   cards.forEach((card,i)=>{
-   card.style.transform="rotateY("+(i*angle)+"deg) translateZ("+radius+"px) translate(-50%,-50%)";
+   card.style.transform="translate(-50%,-50%) rotateY("+(i*angle)+"deg) translateZ("+radius+"px)";
    card.style.opacity=i===active?"1":".58";
    card.style.filter=i===active?"none":"brightness(.65)";
    card.style.pointerEvents=i===active?"auto":"none";
