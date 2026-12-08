@@ -68,13 +68,13 @@ renderProducts();
   const width=cards[0].getBoundingClientRect().width;
   const radius=Math.max(245,Math.round(width/(2*Math.tan(Math.PI/cards.length))));
   cards.forEach((card,i)=>{
-   card.style.transform=isMobile?"none":"rotateY("+(i*angle)+"deg) translateZ("+radius+"px)";
-   card.style.opacity=isMobile?(i===active?"1":"0"):(i===active?"1":".5");
-   card.style.filter=isMobile||i===active?"none":"brightness(.65)";
+   card.style.transform="translate(-50%,-50%) rotateY("+(i*angle)+"deg) translateZ("+radius+"px)";
+   card.style.opacity=i===active?"1":".58";
+   card.style.filter=i===active?"none":"brightness(.65)";
    card.style.pointerEvents=i===active?"auto":"none";
    card.setAttribute("aria-hidden",i===active?"false":"true");
   });
-  cylinder.style.transform=isMobile?"none":"rotateY("+(-active*angle)+"deg)";
+  cylinder.style.transform="rotateY("+(-active*angle)+"deg)";
   if(count)count.textContent=String(active+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
  }
  function move(step){active=(active+step+cards.length)%cards.length;layout();}
