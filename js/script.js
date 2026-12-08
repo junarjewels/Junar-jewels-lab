@@ -17,8 +17,8 @@
     desynchronized: true
   });
 
-  const nav = document.getElementById("liquidNav");
-  const menuToggle = document.getElementById("menuToggle");
+  const nav = document.querySelector(".nav");
+  const menuToggle = document.getElementById("menuBtn");
   const navLinks = document.getElementById("navLinks");
 
   if (!canvas || !ctx || !nav) {
