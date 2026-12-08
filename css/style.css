@@ -853,3 +853,14 @@ body{overflow-x:hidden}
 @media(max-width:900px){#shop .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#shop .grid{grid-template-columns:1fr;gap:16px}.product-info{padding:16px}.product-image{aspect-ratio:1/1}.product-actions{gap:8px}}
 @media(prefers-reduced-motion:reduce){.product-image{transition:none}}
+
+
+/* JUNAR Lab product-led hero and four-ring object study */
+.hero-artwork.hero-featured-ring{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;padding:24px;background:radial-gradient(ellipse at 50% 48%,#25345a,#0b0e17 70%);aspect-ratio:1/1.08}
+.hero-featured-ring img{width:100%;height:78%;min-height:0;object-fit:contain;mix-blend-mode:normal;filter:contrast(1.06) saturate(1.04)}
+.jj-cylinder-card{display:flex;flex-direction:column;justify-content:flex-start}
+.jj-cylinder-card img{width:100%;height:300px;object-fit:contain;background:#f7f7f5;display:block;padding:8px}
+.jj-cylinder-card span{margin-top:14px}
+.jj-cylinder-card h3{margin-top:7px}
+.jj-cylinder-count{font-variant-numeric:tabular-nums}
+@media(max-width:650px){.jj-cylinder-card img{height:245px}.hero-featured-ring{padding:16px}}
