@@ -24,6 +24,7 @@ function apply(){
 filters?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filters.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));apply();});
 [type,metal,style,sort].forEach(el=>el?.addEventListener("change",apply));
 document.getElementById("clearFilters")?.addEventListener("click",()=>{filters.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="All"));[type,metal,style].forEach(x=>{if(x)x.value="All";});if(sort)sort.value="featured";apply();});
-document.querySelectorAll(".jj-cylinder-card").forEach(card=>card.addEventListener("click",()=>{const id=card.dataset.productLink;if(id)location.href="product.html?id="+encodeURIComponent(id);}));
+document.querySelectorAll(".jj-cylinder-card").forEach(card=>{card.style.cursor="pointer";card.addEventListener("click",()=>{const id=card.dataset.productLink;if(id)location.href="product.html?id="+encodeURIComponent(id);});});
+grid.addEventListener("click",e=>{const card=e.target.closest(".product-card");if(!card)return;const slug=card.dataset.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");location.href="product.html?id="+slug;});
 apply();
 })();
