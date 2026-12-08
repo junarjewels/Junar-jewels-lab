@@ -8,6 +8,7 @@ const modalContent=document.getElementById("modalContent");
 const menuToggle=document.getElementById("menuToggle");
 const navLinks=document.getElementById("navLinks");
 const header=document.getElementById("header");
+if(!grid||!filters||!modal||!modalContent||!menuToggle||!navLinks||!header)return;
 let activeFilter="All";
 let lastFocused=null;
 const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
