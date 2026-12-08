@@ -50,34 +50,39 @@ document.getElementById("year").textContent=new Date().getFullYear();
 renderProducts();
 })();
 
-/* JUNAR archive: five-object 3D cylinder */
+/* JUNAR restored four-object 3D cylinder */
 (function(){
- const track=document.getElementById("cylinderTrack");
- if(!track)return;
- const cards=Array.from(track.querySelectorAll(".archive-card"));
- const count=document.getElementById("cylinderCount");
- const prev=document.getElementById("cylinderPrev");
- const next=document.getElementById("cylinderNext");
+ const cylinder=document.getElementById("junarCylinder");
+ if(!cylinder)return;
+ const cards=Array.from(cylinder.querySelectorAll(".jj-cylinder-card"));
+ const count=document.getElementById("junarCylinderCount");
+ const prev=document.querySelector(".jj-cylinder-arrow.jj-prev");
+ const next=document.querySelector(".jj-cylinder-arrow.jj-next");
+ if(!cards.length)return;
  let active=0;
+ const angle=360/cards.length;
+ const mobile=window.matchMedia("(max-width: 650px)");
  function layout(){
-  const angle=360/cards.length;
+  const isMobile=mobile.matches;
   const width=cards[0].getBoundingClientRect().width;
-  const radius=Math.max(250,Math.min(520,width*1.12));
+  const radius=Math.max(245,Math.round(width/(2*Math.tan(Math.PI/cards.length))));
   cards.forEach((card,i)=>{
-   card.style.transform="translate(-50%,-50%) rotateY("+(i*angle)+"deg) translateZ("+radius+"px)";
-   card.style.opacity=i===active?"1":".68";
-   card.style.filter=i===active?"none":"brightness(.72)";
-   card.style.zIndex=i===active?"2":"1";
+   card.style.transform=isMobile?"none":"rotateY("+(i*angle)+"deg) translateZ("+radius+"px)";
+   card.style.opacity=isMobile?(i===active?"1":"0"):(i===active?"1":".5");
+   card.style.filter=isMobile||i===active?"none":"brightness(.65)";
+   card.style.pointerEvents=i===active?"auto":"none";
+   card.setAttribute("aria-hidden",i===active?"false":"true");
   });
-  track.style.transform="rotateY("+(-active*angle)+"deg)";
+  cylinder.style.transform=isMobile?"none":"rotateY("+(-active*angle)+"deg)";
   if(count)count.textContent=String(active+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
  }
  function move(step){active=(active+step+cards.length)%cards.length;layout();}
- if(prev)prev.addEventListener("click",()=>move(-1));
- if(next)next.addEventListener("click",()=>move(1));
+ prev&&prev.addEventListener("click",()=>move(-1));
+ next&&next.addEventListener("click",()=>move(1));
  let startX=0;
- track.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;},{passive:true});
- track.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)move(dx<0?1:-1);},{passive:true});
+ cylinder.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;},{passive:true});
+ cylinder.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>40)move(dx<0?1:-1);},{passive:true});
  window.addEventListener("resize",layout,{passive:true});
+ if(mobile.addEventListener)mobile.addEventListener("change",layout);
  layout();
 })();
