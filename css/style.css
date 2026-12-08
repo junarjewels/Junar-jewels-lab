@@ -864,3 +864,10 @@ body{overflow-x:hidden}
 .jj-cylinder-card h3{margin-top:7px}
 .jj-cylinder-count{font-variant-numeric:tabular-nums}
 @media(max-width:650px){.jj-cylinder-card img{height:245px}.hero-featured-ring{padding:16px}}
+
+
+/* Image-free JUNAR Lab preview: founder will add approved product photography later. */
+.hero-featured-ring img,.jj-cylinder-card img,.product-image,.detail-image{display:none!important}
+.hero-featured-ring{min-height:420px}
+.product-image-placeholder{width:100%;aspect-ratio:1/1;background:linear-gradient(145deg,#111827,#080b13);border:1px solid rgba(255,255,255,.1)}
+.product-image-button{display:none!important}
