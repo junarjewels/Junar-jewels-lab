@@ -329,6 +329,7 @@ body{background:#080a0f;color:#f3f5f8}
 .hero-artwork-index,.hero-artwork-caption,.hero-stamp,.hero-side-note{display:none!important}
 .jj-cylinder-card span{display:none!important}
 .product-card{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.product-card[hidden]{display:none!important}
 .product-image{background:#f5f4f1!important}
 .product-image img{filter:brightness(.96) contrast(1.08);mix-blend-mode:multiply}
 .product-info strong{display:block;font:600 13px var(--sans);color:#16191f;margin-top:8px}
