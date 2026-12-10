@@ -28,7 +28,7 @@ function apply(){
  else if(sort?.value==="price-desc")shown.sort((a,b)=>priceOf(b)-priceOf(a)||originalOrder.get(a)-originalOrder.get(b));
  else shown.sort((a,b)=>originalOrder.get(a)-originalOrder.get(b));
  shown.forEach(card=>grid.appendChild(card));
- cards.forEach(card=>card.hidden=!shown.includes(card));
+ cards.forEach(card=>{const visible=shown.includes(card);card.hidden=!visible;card.style.display=visible?"":"none";});
  if(count)count.textContent=String(shown.length).padStart(2,"0")+" OBJECTS";
 }
 filters?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filters.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));apply();});
