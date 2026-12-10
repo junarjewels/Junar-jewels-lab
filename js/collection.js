@@ -9,6 +9,12 @@ const metal=document.getElementById("metalFilter");
 const style=document.getElementById("styleFilter");
 const sort=document.getElementById("sortSelect");
 const count=document.getElementById("resultCount");
+const originalOrder=new Map(cards.map((card,index)=>[card,index]));
+function priceOf(card){
+ const priceText=card.querySelector(".product-info strong")?.textContent||"";
+ const price=Number(priceText.replace(/[^0-9.]/g,""));
+ return Number.isFinite(price)?price:0;
+}
 function apply(){
  let shown=cards.filter(card=>{
   const category=filters.querySelector(".filter.active")?.dataset.filter||"All";
@@ -18,6 +24,10 @@ function apply(){
    &&(!style||style.value==="All"||card.dataset.style===style.value);
  });
  if(sort?.value==="name")shown.sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name));
+ else if(sort?.value==="price-asc")shown.sort((a,b)=>priceOf(a)-priceOf(b)||originalOrder.get(a)-originalOrder.get(b));
+ else if(sort?.value==="price-desc")shown.sort((a,b)=>priceOf(b)-priceOf(a)||originalOrder.get(a)-originalOrder.get(b));
+ else shown.sort((a,b)=>originalOrder.get(a)-originalOrder.get(b));
+ shown.forEach(card=>grid.appendChild(card));
  cards.forEach(card=>card.hidden=!shown.includes(card));
  if(count)count.textContent=String(shown.length).padStart(2,"0")+" OBJECTS";
 }
