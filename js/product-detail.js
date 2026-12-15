@@ -1,17 +1,32 @@
 (() => {
+"use strict";
 const products={
- "infinity-detail":{name:"Infinity Detail",code:"J / 001",price:"₹2,499",image:"IMG_0375.jpeg",alt:"Infinity Detail silver ring",description:"An infinity-inspired open ring with a flowing silhouette and a line of sparkling stones. A sculptural piece designed to catch the light.",material:"Silver design · confirm exact fineness before purchase",style:"Infinity ring"},
- "halo-solitaire":{name:"Halo Solitaire",code:"J / 002",price:"₹1,999",image:"IMG_0378.jpeg",alt:"Halo Solitaire silver ring",description:"A refined solitaire-inspired ring with a bright centre stone and delicate detailing along the band.",material:"Silver design · confirm exact fineness before purchase",style:"Solitaire ring"},
- "axis-signet":{name:"Axis Signet",code:"J / 003",price:"₹3,500",image:"IMG_0382.jpeg",alt:"Axis Signet geometric silver ring",description:"A confident rectangular signet silhouette with crisp architectural lines and a polished finish.",material:"Silver design · confirm exact fineness before purchase",style:"Geometric signet"},
- "monolith-signet":{name:"Monolith Signet",code:"J / 004",price:"₹1,199",image:"IMG_0370.jpeg",alt:"Monolith Signet silver ring",description:"A minimal square-faced signet with a clean, sculptural profile and understated presence.",material:"Silver design · confirm exact fineness before purchase",style:"Minimal signet"},
- "aurora-solitaire":{name:"Aurora Solitaire",code:"J / 005",price:"₹2,499",image:"IMG_0380.jpeg",alt:"Aurora Solitaire silver ring",description:"A bright centre stone framed by delicate detailing, designed to bring a refined sparkle to the hand.",material:"Silver design · confirm exact fineness before purchase",style:"Solitaire ring"},
- "lustre-bloom":{name:"Lustre Bloom",code:"J / 006",price:"₹2,499",image:"IMG_0137.jpeg",alt:"Lustre Bloom silver ring",description:"A distinctive silver design from the JUNAR collection, selected for its individual character and finish.",material:"Silver design · confirm exact fineness before purchase",style:"Silver ring"},
- "orbit-crest":{name:"Orbit Crest",code:"J / 007",price:"₹2,499",image:"IMG_0135.jpeg",alt:"Orbit Crest silver ring",description:"A distinctive silver design from the JUNAR collection, with a considered silhouette and polished presence.",material:"Silver design · confirm exact fineness before purchase",style:"Silver ring"}
+ "axis-signet":{name:"Men's Ring 01",code:"MEN / 01",price:"₹3,500",image:"IMG_0382.jpeg",alt:"Men's Ring 01 geometric silver ring",description:"A modern geometric ring defined by a confident silhouette and clean architectural lines. A considered statement designed to bring structure and character to everyday styling.",style:"Modern geometric ring",weight:"To be confirmed for the finished piece",size:"Sizing details to be confirmed",stone:"Stone details: confirm for this design"},
+ "monolith-signet":{name:"Men's Ring 02",code:"MEN / 02",price:"₹1,199",image:"IMG_0370.jpeg",alt:"Men's Ring 02 minimalist silver ring",description:"A minimal ring with a strong, understated profile. Its clean form keeps the focus on proportion, surface and the quiet character of silver.",style:"Minimal sculptural ring",weight:"To be confirmed for the finished piece",size:"Sizing details to be confirmed",stone:"No stone specification supplied"},
+ "halo-solitaire":{name:"Women's Ring 01",code:"WOMEN / 01",price:"₹1,999",image:"IMG_0378.jpeg",alt:"Women's Ring 01 elegant silver ring",description:"An elegant design with delicate detailing and a refined silhouette. Created to bring a subtle point of light and character to the hand.",style:"Elegant ring",weight:"To be confirmed for the finished piece",size:"Sizing details to be confirmed",stone:"Stone specification to be confirmed"},
+ "aurora-solitaire":{name:"Women's Ring 02",code:"WOMEN / 02",price:"₹2,499",image:"IMG_0380.jpeg",alt:"Women's Ring 02 crossover silver ring",description:"A crossover-inspired form paired with a stone detail. The intersecting lines create movement while keeping the overall expression refined.",style:"Crossover ring with stone",weight:"To be confirmed for the finished piece",size:"Sizing details to be confirmed",stone:"Stone type and dimensions to be confirmed"}
 };
 const id=new URLSearchParams(location.search).get("id");
 const p=products[id];
 const root=document.getElementById("productDetail");
+if(!root)return;
 if(!p){root.innerHTML="<p>Product not found. <a href='index.html#collection'>Return to collection</a>.</p>";return;}
 document.title="JUNAR JEWELS — "+p.name;
-root.innerHTML='<div class="detail-gallery"><div class="detail-main-image"><img src="'+p.image+'" alt="'+p.alt+'"></div><p class="detail-gallery-note">PRODUCT STUDY · JUNAR JEWELS</p></div><section class="detail-copy"><p class="eyebrow">'+p.code+' / JUNAR OBJECT STUDIES</p><h1>'+p.name+'</h1><p class="detail-style">'+p.style+'</p><p class="detail-price">'+p.price+'</p><p class="detail-description">'+p.description+'</p><div class="detail-spec"><span>Material</span><strong>'+p.material+'</strong></div><div class="detail-spec"><span>Availability</span><strong>Confirm before ordering</strong></div><a class="button button-dark detail-enquiry" href="mailto:hello@junarjewels.com?subject='+encodeURIComponent("Enquiry: "+p.name)+'&body='+encodeURIComponent("Hello JUNAR, I am interested in "+p.name+" ("+p.price+"). Please confirm current availability and product specifications.")+'">ENQUIRE ABOUT THIS PIECE ↗</a><p class="detail-note">Showcase price only. No payment or checkout is collected on this website.</p></section>';
+const subject=encodeURIComponent("Order enquiry: "+p.name);
+const body=encodeURIComponent("Hello JUNAR JEWELS, I would like to enquire about "+p.name+". Please confirm current availability, actual weight, sizing, stone specifications, delivery and return details.");
+root.innerHTML=`
+<div class="detail-gallery"><div class="detail-main-image"><img src="${p.image}" alt="${p.alt}"></div><p class="detail-gallery-note">JUNAR JEWELS / ${p.code}</p></div>
+<section class="detail-copy">
+<p class="eyebrow">${p.code} / THE FIRST COLLECTION</p><h1>${p.name}</h1>
+<p class="detail-style">${p.style}</p>
+<p class="detail-description">${p.description}</p>
+<div class="detail-spec"><span>Material</span><strong>925 Sterling Silver</strong></div>
+<div class="detail-spec"><span>Actual weight</span><strong>${p.weight}</strong></div>
+<div class="detail-spec"><span>Ring size / fit</span><strong>${p.size}</strong></div>
+<div class="detail-spec"><span>Stone details</span><strong>${p.stone}</strong></div>
+<div class="detail-care"><h2>Care</h2><p>Store separately in a dry place. Avoid direct contact with perfumes, chemicals and household cleaners. Use a soft jewellery cloth for gentle cleaning.</p></div>
+<p class="detail-price-label">PRICE</p><p class="detail-price">${p.price}</p>
+<a class="button button-dark detail-enquiry" href="mailto:hello@junarjewels.com?subject=${subject}&body=${encodeURIComponent(body)}">ENQUIRE TO ORDER <span>↗</span></a>
+<p class="detail-note">Please contact JUNAR to confirm stock, exact product specifications, delivery timelines and applicable return terms before placing an order.</p>
+</section>`;
 })();
