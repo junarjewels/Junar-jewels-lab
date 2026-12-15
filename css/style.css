@@ -405,3 +405,124 @@ html{scroll-behavior:smooth}
 .hero.hero-new .hero-copy{width:100%;max-width:760px;}
 .hero.hero-new .hero-visual{display:none!important;}
 @media(max-width:650px){.hero.hero-new{grid-template-columns:minmax(0,1fr);gap:0;}}
+
+
+/* JUNAR FINAL EDITORIAL LUXURY SYSTEM */
+.junar-editorial{
+ --night:#101820;--black:#000;--white:#fff;--silver:#d9dde0;--mist:#f2f3f4;
+ background:var(--night);color:var(--white);font-family:"DM Sans",Arial,sans-serif;
+}
+.junar-editorial .header{background:rgba(16,24,32,.96);border-bottom:1px solid #ffffff20;backdrop-filter:blur(18px)}
+.junar-editorial .header.is-scrolled{background:rgba(16,24,32,.98)}
+.junar-editorial .wordmark,.junar-editorial .footer-wordmark{color:#fff;letter-spacing:3px}
+.junar-editorial .navigation a,.junar-editorial .header-link{color:#f2f3f4}
+.junar-editorial .navigation a:hover,.junar-editorial .header-link:hover{color:#d9dde0}
+.junar-editorial .header-link{border-color:#ffffff70}
+.junar-editorial .hero{min-height:660px;padding:70px 7%;grid-template-columns:1fr 1fr;gap:5%;background:#101820;color:#fff}
+.junar-editorial .hero-copy{max-width:650px}
+.junar-editorial .kicker,.junar-editorial .eyebrow{color:#d9dde0}
+.junar-editorial .hero h1{font:400 clamp(54px,6.8vw,94px)/.98 "DM Sans",Arial,sans-serif;letter-spacing:-.065em;margin:30px 0 22px}
+.junar-editorial .hero h1 em{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:#d9dde0}
+.junar-editorial .hero-intro{color:#c0c7cd;max-width:430px;font-size:13px;line-height:1.9}
+.junar-editorial .button-dark{background:#fff;color:#101820}
+.junar-editorial .button-dark:hover{background:#d9dde0;color:#101820}
+.junar-editorial .hero-bottomline{color:#9da8b0;font-size:8px;letter-spacing:1.5px;flex-wrap:wrap}
+.hero-campaign{height:510px;position:relative;background:#f2f3f4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-campaign img{width:100%;height:100%;object-fit:contain;padding:20px;mix-blend-mode:multiply}
+.hero-campaign>span{position:absolute;left:18px;bottom:16px;color:#101820;font-size:8px;letter-spacing:1.8px;font-weight:700}
+.editorial-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 7%;border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20;background:#0c1218}
+.editorial-intro>span{font-size:8px;letter-spacing:1.5px;color:#aeb7be}
+.editorial-intro p{font:400 clamp(22px,3vw,38px)/1.2 "Playfair Display",Georgia,serif;text-align:center;margin:0}
+.editorial-intro em{color:#c4cbd0}
+.junar-editorial .collection{background:#f2f3f4;color:#101820}
+.junar-editorial .collection .eyebrow{color:#53616c}
+.junar-editorial .section-top h2{font:400 clamp(43px,5.3vw,68px)/1.02 "Playfair Display",Georgia,serif;letter-spacing:-.04em;color:#101820}
+.junar-editorial .section-top h2 em{color:#66727c}
+.junar-editorial .section-intro{color:#59636b}
+.junar-editorial .collection-toolbar{border-color:#cbd0d4}
+.junar-editorial .filter{border-color:#aeb6bc;color:#29343c;background:transparent;border-radius:0}
+.junar-editorial .filter.active,.junar-editorial .filter:hover{background:#101820;color:#fff;border-color:#101820}
+.junar-editorial .filter-panel{border-color:#cbd0d4}
+.junar-editorial .filter-panel-head,.junar-editorial .filter-panel label{color:#26323a}
+.junar-editorial .filter-panel-head button{color:#58636c}
+.junar-editorial .filter-panel select,.junar-editorial .sort-control select{background:#fff;border-color:#cbd0d4;color:#101820;border-radius:0}
+.junar-editorial .filter-note,.junar-editorial .results-head{color:#69737a}
+.junar-editorial #productGrid.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.junar-editorial #productGrid .product-card{background:transparent;border:0;transform:none}
+.junar-editorial #productGrid .product-image{aspect-ratio:1/1.06;background:#fff;padding:clamp(14px,3vw,34px)}
+.junar-editorial #productGrid .product-image img{mix-blend-mode:multiply;filter:none;transition:transform .55s}
+.junar-editorial #productGrid .product-card:hover .product-image img{transform:scale(1.035)}
+.junar-editorial #productGrid .product-info{padding:17px 2px 24px}
+.junar-editorial #productGrid .product-info h3{font:400 clamp(18px,2vw,24px) "Playfair Display",Georgia,serif;color:#101820}
+.junar-editorial #productGrid .product-info p{color:#69737a}
+.junar-editorial #productGrid .product-number{color:#69737a;font-size:8px;letter-spacing:1.5px}
+.junar-editorial #productGrid .product-more{color:#34434d;font-size:8px;letter-spacing:1.1px}
+.junar-editorial #productGrid .product-info strong{display:none!important}
+.junar-editorial .about-editorial{display:grid;grid-template-columns:1fr 1fr;background:#101820;color:#fff;min-height:560px}
+.about-image{min-height:520px;background:#f2f3f4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.about-image img{width:100%;height:100%;max-height:620px;object-fit:contain;padding:35px;mix-blend-mode:multiply}
+.about-copy{align-self:center;padding:clamp(42px,7vw,100px)}
+.about-copy h2{font:400 clamp(40px,5vw,64px)/1.06 "Playfair Display",Georgia,serif;letter-spacing:-.04em;margin:24px 0}
+.about-copy h2 em{color:#d9dde0}
+.about-copy>p:not(.eyebrow){max-width:460px;color:#c1c9cf;font-size:13px;line-height:2}
+.about-copy .about-signoff{margin-top:35px;font-size:8px!important;letter-spacing:2px;color:#9da8b0!important}
+.junar-editorial .contact{background:#d9dde0;color:#101820;padding:85px 7% 95px}
+.junar-editorial .contact .eyebrow{color:#4f5b64}
+.junar-editorial .contact h2{font:400 clamp(44px,6vw,72px)/1.02 "Playfair Display",Georgia,serif;color:#101820}
+.junar-editorial .contact h2 em{color:#53616c}
+.junar-editorial .contact>p:not(.eyebrow){color:#46525a}
+.junar-editorial .button-light{background:#101820;color:#fff}
+.junar-editorial .button-light:hover{background:#293943}
+.junar-editorial .contact-mark{color:#53616c}
+.junar-editorial .footer{background:#080d12;color:#fff}
+.junar-editorial .footer-top>p{color:#c4cbd0}
+.junar-editorial .footer-bottom{border-color:#ffffff25;color:#9da8b0}
+.junar-editorial .menu-toggle{border-color:#ffffff55}
+.junar-editorial .menu-toggle span{background:#fff}
+.product-detail-page.junar-editorial{background:#f2f3f4;color:#101820}
+.product-detail-page.junar-editorial .header{background:#101820}
+.product-detail-page.junar-editorial .product-detail{max-width:1440px;margin:auto}
+.product-detail-page.junar-editorial .back-link{color:#4f5b64}
+.product-detail-page.junar-editorial .detail-main-image{background:#fff}
+.product-detail-page.junar-editorial .detail-copy h1{font:400 clamp(38px,5vw,60px)/1.04 "Playfair Display",Georgia,serif;color:#101820}
+.product-detail-page.junar-editorial .detail-style{color:#59636b}
+.product-detail-page.junar-editorial .detail-description{color:#414d55;line-height:1.9}
+.product-detail-page.junar-editorial .detail-spec{border-color:#cbd0d4;color:#101820}
+.product-detail-page.junar-editorial .detail-spec span{color:#66727a}
+.product-detail-page.junar-editorial .detail-spec strong{color:#101820}
+.product-detail-page.junar-editorial .detail-care{margin:28px 0 20px;padding:20px 0;border-top:1px solid #cbd0d4}
+.product-detail-page.junar-editorial .detail-care h2{font:400 22px "Playfair Display",Georgia,serif;margin:0 0 8px}
+.product-detail-page.junar-editorial .detail-care p,.product-detail-page.junar-editorial .detail-note{font-size:11px;line-height:1.8;color:#59636b}
+.product-detail-page.junar-editorial .detail-price-label{font-size:8px;letter-spacing:1.8px;color:#66727a;margin:28px 0 5px}
+.product-detail-page.junar-editorial .detail-price{font-size:25px;color:#101820;margin:0 0 16px}
+.product-detail-page.junar-editorial .detail-enquiry{background:#101820;color:#fff}
+@media(max-width:800px){
+ .junar-editorial .hero{grid-template-columns:1fr;min-height:0;padding:55px 7% 45px;gap:32px}
+ .junar-editorial .hero h1{font-size:clamp(52px,12vw,78px)}
+ .hero-campaign{height:min(92vw,460px)}
+ .editorial-intro{align-items:flex-start;flex-direction:column;gap:12px}
+ .editorial-intro p{text-align:left}
+ .junar-editorial .about-editorial{grid-template-columns:1fr}
+ .about-image{min-height:360px;height:85vw;max-height:480px}
+ .about-copy{padding:55px 7%}
+}
+@media(max-width:650px){
+ .junar-editorial .navigation{background:#101820;border-color:#ffffff30}
+ .junar-editorial .navigation a{color:#fff;border-color:#ffffff20}
+ .junar-editorial .hero{padding-top:48px}
+ .junar-editorial #productGrid.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .junar-editorial #productGrid .product-image{padding:8px}
+ .junar-editorial #productGrid .product-info{padding:11px 2px 18px;display:block}
+ .junar-editorial #productGrid .product-info h3{font-size:16px}
+ .junar-editorial #productGrid .product-info p{font-size:10px}
+ .junar-editorial #productGrid .product-more{display:inline-block;margin-top:9px}
+ .junar-editorial .collection-layout{grid-template-columns:1fr}
+ .junar-editorial .filter-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .junar-editorial .filter-panel-head,.junar-editorial .filter-note{grid-column:1/-1}
+ .junar-editorial .filter-panel label{font-size:7px}
+ .junar-editorial .filter-panel select{font-size:10px;padding:9px 4px}
+ .junar-editorial .sort-control{align-self:flex-end}
+ .junar-editorial .product-detail{padding:24px 18px 55px}
+ .junar-editorial .product-detail-layout{grid-template-columns:1fr;gap:20px}
+}
+@media(prefers-reduced-motion:reduce){.junar-editorial *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
