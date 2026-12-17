@@ -77,6 +77,6 @@ root.innerHTML = `
     <p class="detail-price-label">PRICE</p>
     <p class="detail-price">To be confirmed</p>
     <p class="detail-note">The final selling price and product specifications will be added after JUNAR confirms the finished product. This is a design preview, not a live checkout.</p>
-    <a class="button button-dark detail-enquiry" href="index.html#collection">BACK TO COLLECTION <span>↗</span></a>
+    <a class="button button-dark detail-enquiry" href="mailto:hello@junarjewels.com?subject=JUNAR%20JEWELS%20%E2%80%94%20Product%20enquiry&body=Hello%20JUNAR%2C%0A%0AI%27m%20interested%20in%20${encodeURIComponent(product.name)}.%0A%0APlease%20share%20availability%2C%20final%20price%2C%20weight%20and%20sizing%20details.%0A%0AThank%20you.">ENQUIRE ABOUT THIS PIECE <span>↗</span></a>
   </section>`;
 })();
